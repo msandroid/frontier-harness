@@ -1,0 +1,72 @@
+{
+  "id": "minimal-single",
+  "name": "Step-2 Baseline: Single Frontier Model + Cache + Effort Tuning",
+  "description": "Use this profile to establish your single-model + prompt-cache + effort-control baseline before adding multi-model complexity.",
+  "forbidPaidApiKeys": true,
+  "seats": {
+    "editor": {
+      "vendor": "anthropic",
+      "adapter": "claude",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "tier": "tier2",
+      "capabilityRank": 88,
+      "writes": true,
+      "maxConcurrent": 2,
+      "quotaGroup": "anthropic",
+      "cacheReadMultiplier": 0.05,
+      "cacheWriteMultiplier": 1.25,
+      "inputPricePerMTok": 3.0,
+      "outputPricePerMTok": 15.0,
+      "role": "Single primary editor with prompt cache preserved across turns"
+    },
+    "architect": {
+      "vendor": "anthropic",
+      "adapter": "claude",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "tier": "tier3",
+      "capabilityRank": 90,
+      "writes": false,
+      "maxConcurrent": 1,
+      "quotaGroup": "anthropic",
+      "cacheReadMultiplier": 0.05,
+      "cacheWriteMultiplier": 1.25,
+      "inputPricePerMTok": 3.0,
+      "outputPricePerMTok": 15.0,
+      "role": "Higher-effort reasoning mode on the same model family"
+    },
+    "researcher": {
+      "vendor": "anthropic",
+      "adapter": "claude",
+      "model": "claude-sonnet-5-5",
+      "effort": "low",
+      "tier": "tier1",
+      "capabilityRank": 85,
+      "writes": false,
+      "maxConcurrent": 2,
+      "quotaGroup": "anthropic",
+      "cacheReadMultiplier": 0.05,
+      "cacheWriteMultiplier": 1.25,
+      "inputPricePerMTok": 3.0,
+      "outputPricePerMTok": 15.0,
+      "role": "Read-only exploration"
+    }
+  },
+  "routing": {
+    "tier1": "researcher",
+    "tier2": "editor",
+    "tier3": "architect",
+    "architect": "architect",
+    "research": "researcher",
+    "council": ["architect"],
+    "poll": ["researcher"]
+  },
+  "quotaPolicy": {
+    "economyThresholdPct": 80,
+    "fallbackThresholdPct": 95,
+    "primaryQuotaGroup": "anthropic",
+    "economyOverrides": {},
+    "fallbackOverrides": {}
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Frontier Harness Read-Only Research Worker Output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "worker_id",
+    "scope",
+    "summary",
+    "citations",
+    "risks",
+    "recommended_checks"
+  ],
+  "properties": {
+    "worker_id": { "type": "string" },
+    "scope": { "type": "string" },
+    "summary": { "type": "string" },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "line", "observation"],
+        "properties": {
+          "file": { "type": "string" },
+          "line": { "type": "integer" },
+          "observation": { "type": "string" }
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "recommended_checks": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Frontier Harness PoLL Evaluator Score",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "pass",
+    "overall_score",
+    "criteria",
+    "rationale"
+  ],
+  "properties": {
+    "pass": { "type": "boolean" },
+    "overall_score": { "type": "number", "minimum": 0, "maximum": 10 },
+    "criteria": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "score", "notes"],
+        "properties": {
+          "name": { "type": "string" },
+          "score": { "type": "number", "minimum": 0, "maximum": 10 },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "rationale": { "type": "string" }
+  }
+}

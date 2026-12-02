@@ -1,0 +1,88 @@
+{
+  "id": "gateway-openai-compat",
+  "name": "Opt-in AI Gateway (OpenAI-Compatible Endpoint)",
+  "description": "Template for teams running LiteLLM, Portkey, OpenRouter, or self-hosted OpenAI-compatible gateways. Requires explicitly setting forbidPaidApiKeys=false and supplying a gateway baseUrl.",
+  "forbidPaidApiKeys": false,
+  "seats": {
+    "architect": {
+      "vendor": "anthropic",
+      "adapter": "openai-compat",
+      "model": "anthropic/claude-opus-5-5",
+      "effort": "high",
+      "tier": "tier3",
+      "capabilityRank": 95,
+      "writes": false,
+      "maxConcurrent": 1,
+      "quotaGroup": "gateway",
+      "endpoint": {
+        "baseUrl": "http://127.0.0.1:4000/v1",
+        "apiKeyEnv": "AI_GATEWAY_TOKEN"
+      },
+      "role": "Gateway-backed Architect seat"
+    },
+    "editor": {
+      "vendor": "anthropic",
+      "adapter": "openai-compat",
+      "model": "anthropic/claude-sonnet-5-5",
+      "effort": "medium",
+      "tier": "tier2",
+      "capabilityRank": 88,
+      "writes": false,
+      "maxConcurrent": 2,
+      "quotaGroup": "gateway",
+      "endpoint": {
+        "baseUrl": "http://127.0.0.1:4000/v1",
+        "apiKeyEnv": "AI_GATEWAY_TOKEN"
+      },
+      "role": "Gateway-backed Editor seat"
+    },
+    "reviewer-openai": {
+      "vendor": "openai",
+      "adapter": "openai-compat",
+      "model": "openai/gpt-6.2",
+      "effort": "high",
+      "tier": "tier3",
+      "capabilityRank": 90,
+      "writes": false,
+      "maxConcurrent": 2,
+      "quotaGroup": "gateway",
+      "endpoint": {
+        "baseUrl": "http://127.0.0.1:4000/v1",
+        "apiKeyEnv": "AI_GATEWAY_TOKEN"
+      },
+      "role": "Gateway-backed Cross-Vendor Reviewer"
+    },
+    "reviewer-google": {
+      "vendor": "google",
+      "adapter": "openai-compat",
+      "model": "google/gemini-4-neon",
+      "effort": "high",
+      "tier": "tier3",
+      "capabilityRank": 92,
+      "writes": false,
+      "maxConcurrent": 2,
+      "quotaGroup": "gateway",
+      "endpoint": {
+        "baseUrl": "http://127.0.0.1:4000/v1",
+        "apiKeyEnv": "AI_GATEWAY_TOKEN"
+      },
+      "role": "Gateway-backed Cross-Vendor Reviewer"
+    }
+  },
+  "routing": {
+    "tier1": "editor",
+    "tier2": "editor",
+    "tier3": "architect",
+    "architect": "architect",
+    "research": "editor",
+    "council": ["architect", "reviewer-google", "reviewer-openai"],
+    "poll": ["editor", "reviewer-google", "reviewer-openai"]
+  },
+  "quotaPolicy": {
+    "economyThresholdPct": 80,
+    "fallbackThresholdPct": 95,
+    "primaryQuotaGroup": "gateway",
+    "economyOverrides": {},
+    "fallbackOverrides": {}
+  }
+}

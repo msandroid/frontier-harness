@@ -1,0 +1,69 @@
+{
+  "name": "frontier-harness",
+  "version": "0.1.0",
+  "description": "General-purpose multi-frontier AI development harness implementing Architect-Editor decoupling, Semantic Context Handoff (SCH), prompt-cache protection, asymmetric cross-model review, Model Council, PoLL, and FVEY 4-layer security.",
+  "license": "MIT",
+  "author": "msandroid",
+  "type": "module",
+  "keywords": [
+    "ai",
+    "llm",
+    "multi-agent",
+    "orchestration",
+    "harness",
+    "mcp",
+    "claude-code",
+    "codex",
+    "gemini",
+    "semantic-context-handoff",
+    "prompt-caching",
+    "code-review"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/msandroid/frontier-harness.git"
+  },
+  "homepage": "https://github.com/msandroid/frontier-harness#readme",
+  "bugs": {
+    "url": "https://github.com/msandroid/frontier-harness/issues"
+  },
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "bin": {
+    "frontier-harness": "./bin/frontier-harness.mjs",
+    "fh": "./bin/frontier-harness.mjs"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "bin/",
+    "dist/",
+    "profiles/",
+    "schemas/",
+    "examples/",
+    "docs/",
+    "README.md",
+    "README.ja.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:build": "tsc -p tsconfig.json",
+    "test": "npm run build && npm run test:build && node scripts/run-tests.mjs",
+    "verify": "npm run typecheck && npm test"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "22.15.3",
+    "typescript": "5.8.3"
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-test/
+.harness/
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db

@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Frontier Harness Repository Configuration (.frontier-harness.json)",
+  "type": "object",
+  "properties": {
+    "project": { "type": "string" },
+    "lang": { "type": "string", "enum": ["en", "ja"] },
+    "profile": { "type": "string" },
+    "baseBranch": { "type": "string" },
+    "worktreeRoot": { "type": "string" },
+    "forbidPaidApiKeys": { "type": "boolean", "default": true },
+    "maxRejectRounds": { "type": "integer", "minimum": 1, "maximum": 10, "default": 3 },
+    "wipLimit": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 1 }
+    },
+    "staticPrefixFiles": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "verifyCommands": {
+      "type": "object",
+      "properties": {
+        "low": { "type": "array", "items": { "type": "string" } },
+        "mid": { "type": "array", "items": { "type": "string" } },
+        "high": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "extraAllowRegex": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "hitlActions": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

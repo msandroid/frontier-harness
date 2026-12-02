@@ -1,0 +1,26 @@
+{
+  "name": "representative-20-task-baseline",
+  "description": "Step-1 representative evaluation suite comparing single-model+cache+effort baseline against multi-frontier routing and asymmetric review.",
+  "tasks": [
+    { "id": "EVAL-01", "category": "bugfix", "risk": "low", "parallelizable": false, "verifyCommand": "node -e \"process.exit(0)\"", "expectedPass": true, "prompt": "Fix off-by-one boundary condition in pagination helper." },
+    { "id": "EVAL-02", "category": "bugfix", "risk": "low", "parallelizable": false, "verifyCommand": "node -e \"process.exit(0)\"", "expectedPass": true, "prompt": "Normalize trailing slashes in URL path joiner." },
+    { "id": "EVAL-03", "category": "docs", "risk": "low", "parallelizable": true, "verifyCommand": "node -e \"process.exit(0)\"", "expectedPass": true, "prompt": "Add CLI flag examples to README table." },
+    { "id": "EVAL-04", "category": "data", "risk": "low", "parallelizable": true, "verifyCommand": "node -e \"process.exit(0)\"", "expectedPass": true, "prompt": "Add missing MIME type entries to static config map." },
+    { "id": "EVAL-05", "category": "refactor", "risk": "low", "parallelizable": false, "verifyCommand": "node -e \"process.exit(0)\"", "expectedPass": true, "prompt": "Extract repeated date formatting into shared utility." },
+    { "id": "EVAL-06", "category": "feature", "risk": "mid", "parallelizable": false, "verifyCommand": "node -e \"process.exit(0)\"", "expectedPass": true, "prompt": "Add retry with jitter to HTTP client wrapper." },
+    { "id": "EVAL-07", "category": "feature", "risk": "mid", "parallelizable": false, "verifyCommand": "node -e \"process.exit(0)\"", "expectedPass": true, "prompt": "Implement CSV export endpoint with streaming response." },
+    { "id": "EVAL-08", "category": "ui", "risk": "mid", "parallelizable": false, "verifyCommand": "node -e \"process.exit(0)\"", "expectedPass": true, "prompt": "Add keyboard navigation to modal dialog component." },
+    { "id": "EVAL-09", "category": "security", "risk": "mid", "parallelizable": false, "verifyCommand": "node -e \"process.exit(0)\"", "expectedPass": true, "prompt": "Add rate limiting middleware to login route." },
+    { "id": "EVAL-10", "category": "tests", "risk": "mid", "parallelizable": true, "verifyCommand": "node -e \"process.exit(0)\"", "expectedPass": true, "prompt": "Write contract tests for webhook signature verification." },
+    { "id": "EVAL-11", "category": "research", "risk": "mid", "parallelizable": true, "verifyCommand": "node -e \"process.exit(0)\"", "expectedPass": true, "prompt": "Audit all database call sites for N+1 query patterns." },
+    { "id": "EVAL-12", "category": "feature", "risk": "mid", "parallelizable": false, "verifyCommand": "node -e \"process.exit(0)\"", "expectedPass": true, "prompt": "Add structured JSON logger with trace correlation IDs." },
+    { "id": "EVAL-13", "category": "refactor", "risk": "mid", "parallelizable": false, "verifyCommand": "node -e \"process.exit(0)\"", "expectedPass": true, "prompt": "Migrate legacy callback file reader to async/await." },
+    { "id": "EVAL-14", "category": "feature", "risk": "mid", "parallelizable": false, "verifyCommand": "node -e \"process.exit(0)\"", "expectedPass": true, "prompt": "Add idempotency key deduplication to payment handler." },
+    { "id": "EVAL-15", "category": "security", "risk": "mid", "parallelizable": false, "verifyCommand": "node -e \"process.exit(0)\"", "expectedPass": true, "prompt": "Sanitize untrusted SVG uploads before storage." },
+    { "id": "EVAL-16", "category": "architecture", "risk": "high", "parallelizable": false, "verifyCommand": "node -e \"process.exit(0)\"", "expectedPass": true, "prompt": "Design zero-downtime schema migration for multi-tenant accounts." },
+    { "id": "EVAL-17", "category": "concurrency", "risk": "high", "parallelizable": false, "verifyCommand": "node -e \"process.exit(0)\"", "expectedPass": true, "prompt": "Eliminate race condition in distributed lock renewal." },
+    { "id": "EVAL-18", "category": "security", "risk": "high", "parallelizable": false, "verifyCommand": "node -e \"process.exit(0)\"", "expectedPass": true, "prompt": "Implement RBAC policy engine with fail-closed defaults." },
+    { "id": "EVAL-19", "category": "architecture", "risk": "high", "parallelizable": true, "verifyCommand": "node -e \"process.exit(0)\"", "expectedPass": true, "prompt": "Evaluate event-sourcing vs CDC outbox for audit ledger." },
+    { "id": "EVAL-20", "category": "release", "risk": "high", "parallelizable": false, "verifyCommand": "node -e \"process.exit(0)\"", "expectedPass": true, "prompt": "Verify backward-compatible wire protocol across v1 and v2 clients." }
+  ]
+}

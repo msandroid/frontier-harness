@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node-version: [20, 22]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      - name: Configure git identity for worktree E2E tests
+        run: |
+          git config --global user.name "frontier-harness-ci"
+          git config --global user.email "ci@users.noreply.github.com"
+
+      - name: Install devDependencies
+        run: npm ci
+
+      - name: Verify zero runtime dependencies
+        run: node -e "const p=require('./package.json'); if(Object.keys(p.dependencies||{}).length!==0){console.error('Runtime dependencies must stay empty'); process.exit(1);}"
+
+      - name: Typecheck, Build, and Run Full Test Suite
+        run: npm run verify
