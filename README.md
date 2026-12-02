@@ -27,39 +27,21 @@ Naively throwing multiple LLM agents at a coding repository often **degrades acc
 
 ## Architecture Overview
 
-```text
-  +----------------------------+      Static Prefix Pinning (cache-lint)
-  | Architect / Orchestrator   | ---> Compressed spec & diffs only (~15k tok)
-  +-------------+--------------+
-                |
-                v
-  +-------------+--------------+      Pattern C/E: Route Tier & Effort First
-  | 3-Tier Router & Quota Guard| ---> normal (<80%) / economy (>=80%) / fallback (>=95%)
-  +------+--------------+------+
-         |              |
-         | Parallel     | Isolated Git Worktree (WIP cap enforced)
-         | Read-Only    v
-         |        +-----+-----------------------+
-         |        | Pattern A: Single-Session   | ---> Unbroken Prompt Cache
-         |        | Editor (No Model Switching) |
-         |        +-----+-----------------------+
-         v              |
-  +------+--------+     v
-  | Pattern B:    |   +-+-------------------------+
-  | Orchestrator- |   | Deterministic Verify Gate | ---> Archive EV-NNN log
-  | Worker (RO)   |   +-------------+-------------+
-  +------+--------+                 |
-         |                          +-- FAIL -> SCH On-Demand Re-injection (failed EV only)
-         v                          |
-  +------+--------------------------+------+
-  | Pattern D: Asymmetric Cross-Vendor     | ---> Strictly Read-Only Findings JSON
-  | Triage Review / Model Council / PoLL   |      (No blind overwrite, no P2P debate)
-  +--------------------+-------------------+
-                       |
-                       v
-  +--------------------+-------------------+
-  | Layer 4: Human-in-the-Loop Gate (HITL) | ---> PR merge, release, 3rd-reject escalation
-  +----------------------------------------+
+```mermaid
+flowchart TD
+    A["Architect / Orchestrator<br/>Compressed spec & diffs (~15k tok)<br/>Static prefix pinned (cache-lint)"] --> B["3-Tier Router & Quota Guard (Pattern C/E)<br/>normal (&lt;80%) / economy (&gt;=80%) / fallback (&gt;=95%)"]
+
+    B -- "Parallel Read-Only" --> C["Pattern B: Orchestrator-Worker (RO)<br/>Non-overlapping scopes & tool budgets"]
+    B -- "Isolated Git Worktree (WIP cap)" --> D["Pattern A: Single-Session Editor<br/>Unbroken prompt cache (no model switch)"]
+
+    C --> E["SCH Evidence Archive<br/>.harness/&lt;id&gt;/evidence/EV-NNN_*"]
+    D --> F["Deterministic Verify Gate (Pattern E)<br/>Build, typecheck & test commands"]
+
+    F -- "FAIL: On-demand re-injection<br/>(failed EV only)" --> D
+    F -- "PASS" --> G["Pattern D: Asymmetric Cross-Vendor Gate<br/>Read-only triage JSON / Model Council / PoLL<br/>(No blind overwrite, no P2P debate)"]
+
+    G -- "Changes requested<br/>(&lt; maxRejectRounds)" --> D
+    G -- "Approved or<br/>maxRejectRounds reached" --> H["Layer 4: Human-in-the-Loop Gate (HITL)<br/>PR merge, release & escalation sign-off"]
 ```
 
 ---
